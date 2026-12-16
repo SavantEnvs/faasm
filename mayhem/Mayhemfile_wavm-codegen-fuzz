@@ -1,0 +1,10 @@
+project: savantenvs/faasm
+target: wavm-codegen-fuzz
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/wavm-codegen-fuzz/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/build/wavm_codegen_fuzz
+    libfuzzer: true
+    timeout: 5
+    max_length: 65536

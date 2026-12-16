@@ -1,0 +1,20 @@
+(module
+  (import "env" "log" (func $log (param i32)))
+  (global $g (mut i32) (i32.const 0))
+  (table 2 funcref)
+  (elem (i32.const 0) $fact $fact)
+  (func $fact (export "fact") (param i64) (result i64)
+    (if (result i64) (i64.eqz (local.get 0))
+      (then (i64.const 1))
+      (else (i64.mul (local.get 0) (call $fact (i64.sub (local.get 0) (i64.const 1)))))))
+  (func (export "count") (param i32)
+    (block $done
+      (loop $l
+        (br_if $done (i32.eqz (local.get 0)))
+        (call $log (local.get 0))
+        (local.set 0 (i32.sub (local.get 0) (i32.const 1)))
+        (br $l))))
+  (func (export "simd") (param v128 v128) (result v128)
+    (i32x4.add (local.get 0) (local.get 1)))
+  (func (export "trunc") (param f32) (result i32)
+    (i32.trunc_sat_f32_s (local.get 0))))

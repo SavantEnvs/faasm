@@ -1,0 +1,10 @@
+project: savantenvs/faasm
+target: wamr-codegen-fuzz
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/wamr-codegen-fuzz/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/build/wamr_codegen_fuzz
+    libfuzzer: true
+    timeout: 10
+    max_length: 65536
